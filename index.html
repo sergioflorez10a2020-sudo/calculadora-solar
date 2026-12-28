@@ -1,9 +1,19 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CO">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aire acondicionado solar en Colombia</title>
+<title>Calculadora de aire acondicionado solar para Colombia: cuántos paneles necesitas</title>
+<meta name="description" content="Calculadora gratuita: elige tu municipio en Colombia y descubre cuántos paneles solares, qué batería y qué sistema (híbrido AC/DC o aislado) necesita tu aire acondicionado Split, con inversión, ahorro y retorno. Basada en datos del IDEAM y la norma ISO 16358-1.">
+<meta name="keywords" content="calculadora solar, aire acondicionado solar, paneles solares aire acondicionado, Colombia, energía solar, aire acondicionado híbrido, sistema fotovoltaico, cuántos paneles necesito, IDEAM, UTP">
+<meta name="author" content="Sergio David Flórez Rivera">
+<link rel="canonical" href="https://sergioflorez10a2020-sudo.github.io/calculadora-solar/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Calculadora de aire acondicionado solar para Colombia">
+<meta property="og:description" content="Descubre cuántos paneles solares necesita tu aire acondicionado según tu municipio, con inversión, ahorro y retorno.">
+<meta property="og:url" content="https://sergioflorez10a2020-sudo.github.io/calculadora-solar/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de aire acondicionado solar para Colombia","url":"https://sergioflorez10a2020-sudo.github.io/calculadora-solar/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"es-CO","offers":{"@type":"Offer","price":"0","priceCurrency":"COP"},"author":{"@type":"Person","name":"Sergio David Flórez Rivera","affiliation":{"@type":"CollegeOrUniversity","name":"Universidad Tecnológica de Pereira"}},"description":"Recomienda cuántos paneles solares, qué batería y qué tipo de sistema necesita un aire acondicionado tipo Split en cada municipio de Colombia."}</script>
 <meta name="claude:search" content="Calculadora interactiva que recomienda cuántos paneles solares, qué batería y qué tipo de sistema necesita un aire acondicionado tipo Split según el lugar de Colombia. La persona elige su municipio o hace clic en un mapa amarillo del país, escoge la capacidad del equipo y el horario de uso, y ve el recurso solar del sitio, el sistema recomendado, la inversión y el retorno. Basada en datos del IDEAM y en un trabajo de grado de ingeniería mecánica.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
@@ -194,7 +204,7 @@ const ZT = { C1: 'Cálida muy calurosa', C2: 'Cálida', C3: 'Templada cálida', 
 const ZS = { Z1: 'Cálido, potencial solar muy alto', Z2: 'Cálido, potencial alto', Z3: 'Cálido, potencial moderado o bajo', Z4: 'Templado, potencial alto', Z5: 'Templado, potencial moderado o bajo', Z6: 'Frío (más de 1.800 m)' };
 const CAP = [[9, '9.000', '12–15 m²'], [12, '12.000', '15–25 m²'], [18, '18.000', '25–35 m²'], [24, '24.000', '35–50 m²']];
 const ESC = [['E1', 'De noche', '6 p. m.–6 a. m.'], ['E2', 'De día', '8 a. m.–6 p. m.'], ['E3', 'Todo el día', '24 horas']];
-const TEC = [['I', 'Inverter', 'recomendado'], ['F', 'Velocidad fija', 'on/off']];
+const TEC = [['I', 'Inverter', 'gasta menos · recomendado'], ['F', 'Convencional', 'on/off · el más común']];
 const P_PANEL = 830000, P_BAT = 4200000, KWH_BAT = 5.12, AREA = 2.278 * 1.134;
 let D = null, cur = null;
 
@@ -280,12 +290,12 @@ function render() {
   $('pv').innerHTML = pvs(Math.min(nShow, 24));
   $('kp').innerHTML = kp.map(([b, t]) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
   const w = $('warn');
-  if (T === 'F') { w.style.display = 'block'; w.textContent = `Un equipo de velocidad fija consume más: el inverter de la misma capacidad gastaría ${nf(eqI.E * er)} kWh al año en vez de ${nf(Ean)} kWh. Los equipos híbridos solares son inverter.`; }
+  if (T === 'F') { w.style.display = 'block'; w.textContent = `Un equipo convencional (on/off) consume más: el inverter de la misma capacidad gastaría ${nf(eqI.E * er)} kWh al año en vez de ${nf(Ean)} kWh. Los equipos híbridos solares son inverter.`; }
   else if (nA * AREA > 35 && !low) { w.style.display = 'block'; w.textContent = `Ojo con el techo: el sistema aislado ocupa unos ${nf(nA * AREA)} m², más que el techo útil de una casa promedio de dos pisos (35 m²).`; }
   else w.style.display = 'none';
 
   // comparación
-  $('cs').textContent = `Equipo ${T === 'I' ? 'inverter' : 'de velocidad fija'} de ${nf(B * 1000)} BTU/h, uso ${ESC.find(x => x[0] === E)[1].toLowerCase()} · consumo estimado ${nf(Ean)} kWh al año · tarifa de referencia ${nf(C.tar)} $/kWh (${ref}).`;
+  $('cs').textContent = `Equipo ${T === 'I' ? 'inverter' : 'convencional (on/off)'} de ${nf(B * 1000)} BTU/h, uso ${ESC.find(x => x[0] === E)[1].toLowerCase()} · consumo estimado ${nf(Ean)} kWh al año · tarifa de referencia ${nf(C.tar)} $/kWh (${ref}).`;
   const kgco2 = k => nf(k * 0.22 / 1000, 2) + ' t';
   const ops = [];
   ops.push({ k: 'Red – inverter', h: 'Inverter conectado a la red', tag: 'Sin paneles', rows: [['Paneles', '0'], ['Inversión adicional', '$ 0'], ['Costo de energía al año', '$ ' + mill(eqI.E * er * C.tar)], ['Depende de la red', 'Sí']], bar: 0 });
